@@ -1,9 +1,7 @@
+import { AppRouter } from './router';
+
 function App() {
-  return (
-    <main>
-      <h1>Year by Year</h1>
-    </main>
-  );
+  return <AppRouter />;
 }
 
 export default App;
