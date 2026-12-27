@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { PATH_HOME } from '../constants/routes';
 import { Button } from './ui/button';
 
 export function Header() {
@@ -6,7 +7,7 @@ export function Header() {
     <header className="border-b border-border bg-card">
       <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-4">
         <Link
-          to="/"
+          to={PATH_HOME}
           className="font-heading text-3xl text-primary transition-opacity hover:opacity-80"
         >
           Year by Year
