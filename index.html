@@ -6,9 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>frontend</title>
     <script>
-      try{
+      try {
         var saved = localStorage.getItem('year-by-year-theme');
-        if (saved && JSON.parse(saved).mode === 'dark'){
+        if (saved && JSON.parse(saved).mode === 'dark') {
           document.documentElement.classList.add('dark');
         }
       } catch {}

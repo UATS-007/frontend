@@ -26,6 +26,15 @@ describe('themeStorage', () => {
     expect(storage.get()).toEqual(DEFAULT_THEME_PREFERENCE);
   });
 
+  it('falls back to default when stored JSON is a primitive or array', () => {
+    const storage = createLocalStorageThemeStorage(window.localStorage);
+
+    for (const rawValue of ['null', '123', '"wine"', '[1, 2, 3]']) {
+      window.localStorage.setItem(THEME_STORAGE_KEY, rawValue);
+      expect(storage.get()).toEqual(DEFAULT_THEME_PREFERENCE);
+    }
+  });
+
   it('falls back gracefully for unknown theme ID or mode', () => {
     window.localStorage.setItem(
       THEME_STORAGE_KEY,

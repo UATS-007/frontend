@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, type ReactNode } from 'react';
+import { useCallback, useLayoutEffect, useMemo, useState, type ReactNode } from 'react';
 import { ThemeContext, type ThemeContextValue } from '@/context/theme-context';
 import { applyThemeToDocument } from '@/lib/themes';
 import { themeStorage, type ThemeStorage } from '@/services/themeStorage';
@@ -12,7 +12,7 @@ interface ThemeProviderProps {
 export function ThemeProvider({ children, storage = themeStorage }: ThemeProviderProps) {
   const [preference, setPreference] = useState<ThemePreference>(() => storage.get());
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     applyThemeToDocument(preference);
   }, [preference]);
 
@@ -49,13 +49,16 @@ export function ThemeProvider({ children, storage = themeStorage }: ThemeProvide
     });
   }, [storage]);
 
-  const value: ThemeContextValue = {
-    theme: preference.theme,
-    mode: preference.mode,
-    setTheme,
-    setMode,
-    toggleMode,
-  };
+  const value: ThemeContextValue = useMemo(
+    () => ({
+      theme: preference.theme,
+      mode: preference.mode,
+      setTheme,
+      setMode,
+      toggleMode,
+    }),
+    [preference.theme, preference.mode, setTheme, setMode, toggleMode]
+  );
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }

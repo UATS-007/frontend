@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
-import { PATH_HOME } from '../constants/routes';
-import { Button } from './ui/button';
+import { PATH_HOME, PATH_SETTINGS } from '../constants/routes';
+import { cn } from '../lib/utils';
+import { buttonVariants } from './ui/button';
 
 export function Header() {
   return (
@@ -17,12 +18,15 @@ export function Header() {
           Day by day, step by step
         </p>
 
-        <Button
-          variant="outline"
-          className="order-2 rounded-full border-foreground/70 px-5 py-1.5 font-heading text-lg text-foreground hover:bg-muted sm:order-3"
+        <Link
+          to={PATH_SETTINGS}
+          className={cn(
+            buttonVariants({ variant: 'outline' }),
+            'order-2 rounded-full border-foreground/70 px-5 py-1.5 font-heading text-lg text-foreground hover:bg-muted sm:order-3'
+          )}
         >
           Settings
-        </Button>
+        </Link>
       </div>
     </header>
   );
