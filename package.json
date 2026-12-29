@@ -18,6 +18,7 @@
     "@fontsource/marck-script": "^5.3.1",
     "@hugeicons/core-free-icons": "^4.5.1",
     "@hugeicons/react": "^1.1.11",
+    "@react-oauth/google": "^0.13.5",
     "@tailwindcss/vite": "^4.3.5",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",

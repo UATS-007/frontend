@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { PATH_HOME, PATH_SETTINGS } from '../constants/routes';
 import { cn } from '../lib/utils';
 import { buttonVariants } from './ui/button';
+import { GoogleLogin } from '@react-oauth/google';
 
 export function Header() {
   return (
@@ -18,15 +19,26 @@ export function Header() {
           Day by day, step by step
         </p>
 
-        <Link
-          to={PATH_SETTINGS}
-          className={cn(
-            buttonVariants({ variant: 'outline' }),
-            'order-2 rounded-full border-foreground/70 px-5 py-1.5 font-heading text-lg text-foreground hover:bg-muted sm:order-3'
-          )}
-        >
-          Settings
-        </Link>
+        <div className="order-2 flex items-center gap-2 sm:order-3">
+          <Link
+            to={PATH_SETTINGS}
+            className={cn(
+              buttonVariants({ variant: 'outline' }),
+              'rounded-full border-foreground/70 px-5 py-1.5 font-heading text-lg text-foreground hover:bg-muted'
+            )}
+          >
+            Settings
+          </Link>
+
+          <GoogleLogin
+            onSuccess={() => {
+              console.log('success');
+            }}
+            onError={() => {
+              console.log('error');
+            }}
+          />
+        </div>
       </div>
     </header>
   );
