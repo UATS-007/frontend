@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { PATH_HOME, PATH_SETTINGS } from '../constants/routes';
 import { cn } from '../lib/utils';
 import { buttonVariants } from './ui/button';
-import { GoogleLogin } from '@react-oauth/google';
+import { UserMenu } from './UserMenu';
 
 export function Header() {
   return (
@@ -30,14 +30,7 @@ export function Header() {
             Settings
           </Link>
 
-          <GoogleLogin
-            onSuccess={() => {
-              console.log('success');
-            }}
-            onError={() => {
-              console.log('error');
-            }}
-          />
+          <UserMenu />
         </div>
       </div>
     </header>
