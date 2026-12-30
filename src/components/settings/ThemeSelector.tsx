@@ -14,14 +14,14 @@ export function ThemeSelector() {
   return (
     <section aria-labelledby="theme-settings-heading" className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 id="theme-settings-heading" className="font-heading text-2xl font-normal text-primary">
+        <h2 id="theme-settings-heading" className="font-heading text-primary text-2xl font-normal">
           Theme
         </h2>
 
         <div
           role="group"
           aria-label="Color mode"
-          className="inline-flex rounded-full border border-border bg-card p-1"
+          className="border-border bg-card inline-flex rounded-full border p-1"
         >
           {MODE_OPTIONS.map((option) => {
             const isActive = mode === option.value;
@@ -32,7 +32,7 @@ export function ThemeSelector() {
                 aria-pressed={isActive}
                 onClick={() => setMode(option.value)}
                 className={cn(
-                  'rounded-full px-3.5 py-1 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                  'focus-visible:ring-ring rounded-full px-3.5 py-1 text-sm transition-colors focus-visible:ring-2 focus-visible:outline-none',
                   isActive
                     ? 'bg-primary text-primary-foreground'
                     : 'text-muted-foreground hover:text-foreground'
@@ -56,9 +56,9 @@ export function ThemeSelector() {
               <label
                 key={themeDef.id}
                 className={cn(
-                  'flex cursor-pointer flex-col gap-2 rounded-xl border bg-card p-2.5 text-left transition-all focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2',
+                  'bg-card focus-within:ring-ring flex cursor-pointer flex-col gap-2 rounded-xl border p-2.5 text-left transition-all focus-within:ring-2 focus-within:ring-offset-2',
                   isSelected
-                    ? 'border-primary ring-2 ring-primary/30'
+                    ? 'border-primary ring-primary/30 ring-2'
                     : 'border-border hover:border-primary/60'
                 )}
               >
@@ -97,7 +97,7 @@ export function ThemeSelector() {
                   </span>
                 </div>
 
-                <span className="font-heading text-lg leading-tight text-foreground">
+                <span className="font-heading text-foreground text-lg leading-tight">
                   {themeDef.name}
                 </span>
               </label>

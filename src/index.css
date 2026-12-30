@@ -101,7 +101,7 @@
   }
 
   body {
-    @apply bg-background font-serif text-foreground;
+    @apply bg-background text-foreground font-serif;
   }
 
   h1,
@@ -110,7 +110,7 @@
   h4,
   h5,
   h6 {
-    @apply font-heading font-normal text-primary;
+    @apply font-heading text-primary font-normal;
   }
 }
 

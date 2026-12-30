@@ -74,7 +74,7 @@ export const UserMenu = () => {
           <Button
             variant="outline"
             size="icon"
-            className="cursor-pointer rounded-full border-foreground/70 text-foreground hover:bg-muted"
+            className="border-foreground/70 text-foreground hover:bg-muted cursor-pointer rounded-full"
           />
         }
       >
@@ -93,7 +93,7 @@ export const UserMenu = () => {
         {user ? (
           <DropdownMenuGroup>
             <DropdownMenuLabel className="max-w-64">
-              <span className="block truncate text-lg text-foreground">{user.name}</span>
+              <span className="text-foreground block truncate text-lg">{user.name}</span>
               <span className="block truncate font-serif text-sm">{user.email}</span>
             </DropdownMenuLabel>
             <DropdownMenuSeparator className="mt-0" />

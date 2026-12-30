@@ -4,7 +4,7 @@ import { Header } from '../components/Header';
 
 export function AppLayout() {
   return (
-    <div className="flex min-h-screen flex-col bg-background text-foreground">
+    <div className="bg-background text-foreground flex min-h-screen flex-col">
       <Header />
 
       <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8">

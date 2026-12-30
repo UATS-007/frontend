@@ -8,22 +8,22 @@ export function SettingsPage() {
   return (
     <section className="mx-auto max-w-4xl space-y-6">
       <div className="flex flex-col items-center gap-3 text-center">
-        <h1 className="font-heading text-4xl font-normal text-primary">Settings</h1>
-        <p className="text-sm text-muted-foreground">
+        <h1 className="font-heading text-primary text-4xl font-normal">Settings</h1>
+        <p className="text-muted-foreground text-sm">
           Settings apply across the app and are saved in this browser.
         </p>
         <Link
           to={PATH_HOME}
           className={cn(
             buttonVariants({ variant: 'outline' }),
-            'rounded-full border-foreground/70 px-5 py-1.5 font-heading text-base text-foreground hover:bg-muted'
+            'border-foreground/70 font-heading text-foreground hover:bg-muted rounded-full px-5 py-1.5 text-base'
           )}
         >
           ← Back
         </Link>
       </div>
 
-      <div className="rounded-2xl border border-border bg-card p-6 sm:p-8">
+      <div className="border-border bg-card rounded-2xl border p-6 sm:p-8">
         <ThemeSelector />
       </div>
     </section>
