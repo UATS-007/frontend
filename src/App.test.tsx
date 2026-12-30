@@ -4,14 +4,18 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import App from './App';
 import { AuthProvider } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
+import { Provider } from 'react-redux';
+import { store } from '@/store';
 
 function renderApp() {
   return render(
     <ThemeProvider>
       <GoogleOAuthProvider clientId="test-google-client-id">
-        <AuthProvider>
-          <App />
-        </AuthProvider>
+        <Provider store={store}>
+          <AuthProvider>
+            <App />
+          </AuthProvider>
+        </Provider>
       </GoogleOAuthProvider>
     </ThemeProvider>
   );

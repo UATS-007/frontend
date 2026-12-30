@@ -1,7 +1,7 @@
 import { jwtDecode } from 'jwt-decode';
 import { useCallback, useMemo, useState, type ReactNode } from 'react';
 import { AuthContext, type AuthContextValue, type GoogleUser } from '@/context/auth-context';
-import { fetcher } from '@/lib/fetcher';
+import { useSignInMutation, useSignUpMutation } from '@/api/auth';
 
 interface AuthProviderProps {
   children: ReactNode;
@@ -14,37 +14,30 @@ export function AuthProvider({ children }: AuthProviderProps) {
   });
   const [signedOut, setSignedOut] = useState(false);
 
-  const signIn = useCallback(async (credential: string) => {
-    const options = {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        idToken: credential,
-      }),
-    };
+  const [signInRequest] = useSignInMutation();
+  const [signUpRequest] = useSignUpMutation();
 
-    try {
-      await fetcher('/auth/google/sign-in', options);
-    } catch (error) {
-      if ((error as { status?: number }).status !== 404) {
-        return false;
-      }
-
+  const signIn = useCallback(
+    async (credential: string) => {
       try {
-        await fetcher('/auth/google/sign-up', options);
-      } catch {
-        return false;
+        await signInRequest(credential).unwrap();
+      } catch (error) {
+        if ((error as { status?: number }).status !== 404) return false;
+        try {
+          await signUpRequest(credential).unwrap();
+        } catch {
+          return false;
+        }
       }
-    }
 
-    const googleUser = jwtDecode<GoogleUser>(credential);
-    setUser(googleUser);
-    localStorage.setItem('user', JSON.stringify(googleUser));
-    setSignedOut(false);
-    return true;
-  }, []);
+      const googleUser = jwtDecode<GoogleUser>(credential);
+      setUser(googleUser);
+      localStorage.setItem('user', JSON.stringify(googleUser));
+      setSignedOut(false);
+      return true;
+    },
+    [signInRequest, signUpRequest]
+  );
 
   const signOut = useCallback(() => {
     setUser(null);
