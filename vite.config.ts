@@ -15,5 +15,9 @@ export default defineConfig({
     globals: true,
     setupFiles: './src/test/setup.ts',
     pool: 'threads',
+    env: {
+      VITE_GOOGLE_CLIENT_ID: 'test-google-client-id',
+      VITE_BACKEND_JAVA_URL: 'http://localhost:8080',
+    },
   },
 });
