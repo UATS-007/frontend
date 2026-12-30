@@ -14,24 +14,32 @@ import {
   DropdownMenuTrigger,
 } from './ui/dropdown-menu';
 import { useGoogleOneTapLogin } from '@react-oauth/google';
-import { jwtDecode } from 'jwt-decode';
-
-type GoogleUser = {
-  email: string;
-  name: string;
-  picture?: string;
-};
+import { useNavigate } from 'react-router-dom';
+import { PATH_LOGIN, PATH_LOGIN_FAILED } from '@/constants/routes';
+import { useAuth } from '@/hooks/useAuth';
 
 export const UserMenu = () => {
-  const [user, setUser] = useState<GoogleUser | null>(null);
+  const navigate = useNavigate();
+  const { user, signedOut, signIn, signOut } = useAuth();
+
   const [open, setOpen] = useState(false);
-  const [signedOut, setSignedOut] = useState(false);
   const signingOut = useRef(false);
   const { mode } = useTheme();
 
-  const handleSuccess = ({ credential }: CredentialResponse) => {
+  const handleLoginFailed = () => {
+    setOpen(false);
+    navigate(PATH_LOGIN_FAILED);
+  };
+
+  const handleSuccess = async ({ credential }: CredentialResponse) => {
     if (!credential) return;
-    setUser(jwtDecode<GoogleUser>(credential));
+
+    const signedIn = await signIn(credential);
+    if (!signedIn) {
+      handleLoginFailed();
+      return;
+    }
+
     setOpen(false);
   };
 
@@ -43,16 +51,14 @@ export const UserMenu = () => {
   const handleOpenChangeComplete = (isOpen: boolean) => {
     if (isOpen || !signingOut.current) return;
     signingOut.current = false;
-    setUser(null);
-    setSignedOut(true);
+    signOut();
+    navigate(PATH_LOGIN);
   };
 
   useGoogleOneTapLogin({
     onSuccess: handleSuccess,
     disabled: !!user || signedOut,
-    onError: () => {
-      console.log('Login Failed');
-    },
+    onError: handleLoginFailed,
   });
 
   return (
@@ -109,11 +115,12 @@ export const UserMenu = () => {
               text="signin_with"
               logo_alignment="left"
               width={220}
-              containerProps={{ className: 'm-1.5 w-[220px] scheme-light' }}
-              onSuccess={handleSuccess}
-              onError={() => {
-                console.log('error');
+              containerProps={{
+                className:
+                  'm-1.5 w-[220px] scheme-light empty:rounded-full empty:border empty:border-border/50 empty:bg-card [&>div]:grid [&>div>*]:[grid-area:1/1]',
               }}
+              onSuccess={handleSuccess}
+              onError={handleLoginFailed}
             />
           </DropdownMenuGroup>
         )}
