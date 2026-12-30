@@ -10,12 +10,12 @@ export function Header() {
       <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-4">
         <Link
           to={PATH_HOME}
-          className="font-heading text-primary text-3xl transition-opacity hover:opacity-80"
+          className="font-heading text-primary text-2xl font-semibold transition-opacity hover:opacity-80"
         >
           Year by Year
         </Link>
 
-        <p className="font-heading text-muted-foreground order-3 w-full text-center text-lg sm:order-2 sm:w-auto">
+        <p className="text-muted-foreground order-3 w-full text-center text-sm sm:order-2 sm:w-auto">
           Day by day, step by step
         </p>
 
@@ -24,7 +24,7 @@ export function Header() {
             to={PATH_SETTINGS}
             className={cn(
               buttonVariants({ variant: 'outline' }),
-              'border-foreground/70 font-heading text-foreground hover:bg-muted rounded-full px-5 py-1.5 text-lg'
+              'border-foreground/70 text-foreground hover:bg-muted rounded-full px-5 py-1.5 text-sm'
             )}
           >
             Settings

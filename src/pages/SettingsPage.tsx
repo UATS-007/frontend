@@ -8,7 +8,7 @@ export function SettingsPage() {
   return (
     <section className="mx-auto max-w-4xl space-y-6">
       <div className="flex flex-col items-center gap-3 text-center">
-        <h1 className="font-heading text-primary text-4xl font-normal">Settings</h1>
+        <h1 className="font-heading text-primary text-4xl font-semibold">Settings</h1>
         <p className="text-muted-foreground text-sm">
           Settings apply across the app and are saved in this browser.
         </p>
@@ -16,7 +16,7 @@ export function SettingsPage() {
           to={PATH_HOME}
           className={cn(
             buttonVariants({ variant: 'outline' }),
-            'border-foreground/70 font-heading text-foreground hover:bg-muted rounded-full px-5 py-1.5 text-base'
+            'border-foreground/70 text-foreground hover:bg-muted rounded-full px-5 py-1.5 text-sm'
           )}
         >
           ← Back

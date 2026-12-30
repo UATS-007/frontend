@@ -15,7 +15,8 @@
   "dependencies": {
     "@base-ui/react": "^1.10.0",
     "@fontsource-variable/figtree": "^5.3.1",
-    "@fontsource/marck-script": "^5.3.1",
+    "@fontsource-variable/literata": "^6.0.3",
+    "@fontsource-variable/manrope": "^6.0.0",
     "@hugeicons/core-free-icons": "^4.5.1",
     "@hugeicons/react": "^1.1.11",
     "@react-oauth/google": "^0.13.5",

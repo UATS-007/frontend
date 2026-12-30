@@ -14,7 +14,10 @@ export function ThemeSelector() {
   return (
     <section aria-labelledby="theme-settings-heading" className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 id="theme-settings-heading" className="font-heading text-primary text-2xl font-normal">
+        <h2
+          id="theme-settings-heading"
+          className="font-heading text-primary text-2xl font-semibold"
+        >
           Theme
         </h2>
 
@@ -80,7 +83,7 @@ export function ThemeSelector() {
                   }}
                 >
                   <span
-                    className="font-heading text-xl leading-none"
+                    className="font-heading text-xl leading-none font-semibold"
                     style={{ color: previewPalette.ink }}
                   >
                     Aa
@@ -97,7 +100,7 @@ export function ThemeSelector() {
                   </span>
                 </div>
 
-                <span className="font-heading text-foreground text-lg leading-tight">
+                <span className="text-foreground text-sm leading-tight font-medium">
                   {themeDef.name}
                 </span>
               </label>

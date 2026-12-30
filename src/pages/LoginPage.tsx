@@ -39,7 +39,7 @@ export function LoginPage() {
     <div className="bg-background text-foreground flex min-h-screen flex-col">
       <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-center px-4 py-8">
         <section className="flex w-full max-w-md flex-col items-center gap-4 text-center">
-          <h1 className="font-heading text-primary text-4xl font-normal">Year by Year</h1>
+          <h1 className="font-heading text-primary text-4xl font-semibold">Year by Year</h1>
           <p className="text-muted-foreground">Sign in with Google to continue</p>
           <GoogleLogin
             theme={mode === 'dark' ? 'filled_black' : 'outline'}

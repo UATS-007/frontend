@@ -93,8 +93,10 @@ export const UserMenu = () => {
         {user ? (
           <DropdownMenuGroup>
             <DropdownMenuLabel className="max-w-64">
-              <span className="text-foreground block truncate text-lg">{user.name}</span>
-              <span className="block truncate font-serif text-sm">{user.email}</span>
+              <span className="text-foreground block truncate text-sm font-medium">
+                {user.name}
+              </span>
+              <span className="block truncate text-sm">{user.email}</span>
             </DropdownMenuLabel>
             <DropdownMenuSeparator className="mt-0" />
             <DropdownMenuItem onClick={handleSignOut}>
