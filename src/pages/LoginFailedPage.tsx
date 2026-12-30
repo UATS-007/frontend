@@ -11,5 +11,3 @@ export function LoginFailedPage() {
     </section>
   );
 }
-
-//useQuery, rtkQuery
