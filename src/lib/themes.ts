@@ -3,7 +3,7 @@ import type { ThemeDefinition, ThemeMode, ThemeName, ThemePreference } from '@/t
 export const THEMES: readonly ThemeDefinition[] = [
   {
     id: 'wine',
-    name: 'Вишня',
+    name: 'Cherry',
     light: {
       paper: '#f7f3ee',
       sheet: '#fbf9f6',
@@ -27,7 +27,7 @@ export const THEMES: readonly ThemeDefinition[] = [
   },
   {
     id: 'forest',
-    name: 'Ліс',
+    name: 'Forest',
     light: {
       paper: '#f3f5f0',
       sheet: '#fafbf8',
@@ -51,7 +51,7 @@ export const THEMES: readonly ThemeDefinition[] = [
   },
   {
     id: 'indigo',
-    name: 'Синя ручка',
+    name: 'Blue ink',
     light: {
       paper: '#f4f4f0',
       sheet: '#fbfbf8',
@@ -75,7 +75,7 @@ export const THEMES: readonly ThemeDefinition[] = [
   },
   {
     id: 'sea',
-    name: 'Море',
+    name: 'Sea',
     light: {
       paper: '#f1f5f6',
       sheet: '#f9fbfb',
@@ -99,7 +99,7 @@ export const THEMES: readonly ThemeDefinition[] = [
   },
   {
     id: 'graphite',
-    name: 'Графіт і гірчиця',
+    name: 'Graphite & mustard',
     light: {
       paper: '#f6f3ee',
       sheet: '#fbf9f6',
