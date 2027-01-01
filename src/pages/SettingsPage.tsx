@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ThemeSelector } from '@/components/settings/ThemeSelector';
+import { DaySettingsSection } from '@/components/settings/DaySettingsSection';
 import { buttonVariants } from '@/components/ui/button';
 import { PATH_HOME } from '@/constants/routes';
 import { cn } from '@/lib/utils';
@@ -23,8 +24,9 @@ export function SettingsPage() {
         </Link>
       </div>
 
-      <div className="rounded-2xl border border-border bg-card p-6 sm:p-8">
+      <div className="space-y-6 rounded-2xl border border-border bg-card p-6 sm:p-8">
         <ThemeSelector />
+        <DaySettingsSection />
       </div>
     </section>
   );

@@ -5,7 +5,7 @@ export function NotFoundPage() {
     <section>
       <h1>404 Not Found</h1>
       <p className="mt-2 text-muted-foreground">The requested page does not exist.</p>
-      <Link to="/" className="mt-4 inline-block underline">
+      <Link to="{PATH_HOME}" className="mt-4 inline-block underline">
         Back to Home
       </Link>
     </section>
