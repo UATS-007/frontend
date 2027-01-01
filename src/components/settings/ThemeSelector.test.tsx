@@ -40,7 +40,7 @@ describe('ThemeSelector', () => {
       expect(radio).toHaveAttribute('name', 'app-theme');
     }
 
-    expect(screen.getByRole('radio', { name: 'Вишня' })).toBeChecked();
+    expect(screen.getByRole('radio', { name: 'Cherry' })).toBeChecked();
     expect(screen.getByRole('button', { name: 'Light' })).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getByRole('button', { name: 'Dark' })).toHaveAttribute('aria-pressed', 'false');
     expect(document.documentElement.dataset.theme).toBe('wine');
@@ -69,7 +69,7 @@ describe('ThemeSelector', () => {
   it('supports keyboard selection on native radio inputs', () => {
     renderThemeSelector();
 
-    const forestRadio = screen.getByRole('radio', { name: 'Ліс' });
+    const forestRadio = screen.getByRole('radio', { name: 'Forest' });
     forestRadio.focus();
     expect(forestRadio).toHaveFocus();
 
@@ -107,7 +107,7 @@ describe('ThemeSelector', () => {
 
     renderThemeSelector();
 
-    expect(screen.getByRole('radio', { name: 'Синя ручка' })).toBeChecked();
+    expect(screen.getByRole('radio', { name: 'Blue ink' })).toBeChecked();
     expect(screen.getByRole('button', { name: 'Dark' })).toHaveAttribute('aria-pressed', 'true');
     expect(document.documentElement.dataset.theme).toBe('indigo');
     expect(document.documentElement).toHaveClass('dark');
@@ -134,7 +134,7 @@ describe('ThemeSelector', () => {
       </ThemeProvider>
     );
 
-    fireEvent.click(screen.getByRole('radio', { name: 'Море' }));
+    fireEvent.click(screen.getByRole('radio', { name: 'Sea' }));
     expect(document.documentElement.dataset.theme).toBe('sea');
   });
 
